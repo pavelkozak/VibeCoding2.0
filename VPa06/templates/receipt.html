@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Чек {{ invoice_id }}</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 28px;
+      color: #111;
+      font-size: 12px;
+    }
+    .sheet {
+      max-width: 420px;
+      margin: 0 auto;
+      border: 1px solid #222;
+      padding: 20px 22px;
+    }
+    h1 {
+      margin: 0 0 2px;
+      text-align: center;
+      font-size: 18px;
+    }
+    .center { text-align: center; }
+    .line {
+      border: none;
+      border-top: 1px dashed #888;
+      margin: 12px 0;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+    }
+    .items { width: 100%; border-collapse: collapse; }
+    .items td { padding: 4px 0; vertical-align: top; }
+    .items .price { text-align: right; white-space: nowrap; }
+    .total {
+      font-size: 16px;
+      font-weight: 700;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>{{ seller_name }}</h1>
+    <div class="center muted">{{ seller_address }}</div>
+    <div class="center">ИНН {{ seller_inn }}</div>
+    <hr class="line">
+    <div class="row"><span>Чек</span><span>{{ invoice_id }}</span></div>
+    <div class="row"><span>Дата</span><span>{{ date }}</span></div>
+    <div class="row"><span>Покупатель</span><span>{{ customer_name }}</span></div>
+    <hr class="line">
+    <table class="items">
+      {% for item in items %}
+      <tr>
+        <td>{{ item.name }} × {{ item.quantity }}</td>
+        <td class="price">{{ item.amount }} {{ currency }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <hr class="line">
+    <div class="total">ИТОГО: {{ total }} {{ currency }}</div>
+    <div class="center" style="margin-top: 16px;">{{ notes }}</div>
+    <div class="center" style="margin-top: 8px;">Спасибо за покупку!</div>
+  </div>
+</body>
+</html>
